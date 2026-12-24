@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{% if post %}{{ post['title'] }}{% else %}Not found{% endif %}{% endblock %}
+{% block body %}
+{% if post %}
+  <article class="post">
+    <h1>{{ post['title'] }}</h1>
+    <p class="by">by {{ post['author'] }}{% if post['is_private'] %} · private{% endif %}</p>
+    <div class="body">{{ post['body'] }}</div>
+  </article>
+{% else %}
+  <h1>Post not found</h1>
+{% endif %}
+<p><a href="{{ url_for('index') }}">&larr; back</a></p>
+{% endblock %}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MiniForum{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav>
+    <a class="brand" href="{{ url_for('index') }}">MiniForum</a>
+    <form class="searchbar" action="{{ url_for('search') }}" method="get">
+      <input type="text" name="q" placeholder="Search posts...">
+      <button type="submit">Search</button>
+    </form>
+    <span class="spacer"></span>
+    {% if user %}
+      <a href="{{ url_for('profile') }}">Profile</a>
+      {% if user == 'admin' %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+      <span class="who">{{ user }}</span>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </nav>
+  <main>
+    {% block body %}{% endblock %}
+  </main>
+</body>
+</html>

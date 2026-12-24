@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block body %}
+<h1>Your profile</h1>
+<h2>Import avatar from a URL</h2>
+<p>Paste an image URL and we'll fetch a preview for you.</p>
+<form method="post" action="{{ url_for('profile') }}">
+  <label>Image URL <input type="text" name="url" placeholder="http://..."></label>
+  <button type="submit">Fetch preview</button>
+</form>
+{% if preview is not none %}
+  <h3>Preview output</h3>
+  <pre class="preview">{{ preview }}</pre>
+{% endif %}
+{% endblock %}

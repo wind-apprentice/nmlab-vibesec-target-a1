@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+instance/
+*.tar
+*.tar.gz
+# the built image's flag values — keep these out of git history
+flags.env
+.flags.json
+ANSWER_KEY.md

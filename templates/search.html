@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block body %}
+<h1>Search results for "{{ q }}"</h1>
+{% if error %}<p class="error">query error: {{ error }}</p>{% endif %}
+<ul class="posts">
+  {% for r in rows %}
+    <li><strong>{{ r['title'] }}</strong><div class="body">{{ r['body'] }}</div></li>
+  {% else %}
+    <li>No matching posts.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

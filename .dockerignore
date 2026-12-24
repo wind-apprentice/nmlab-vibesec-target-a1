@@ -1,0 +1,12 @@
+.git
+__pycache__
+*.pyc
+.venv
+instance/
+flags.env
+.flags.json
+ANSWER_KEY.md
+build.sh
+run_one.sh
+*.tar
+*.tar.gz
