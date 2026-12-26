@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Register — MiniForum{% endblock %}
+{% block content %}
+<h1>Register</h1>
+<div class="card">
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" required>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <button type="submit">Register</button>
+  </form>
+  <p style="margin-top:12px;font-size:13px;">Already have an account? <a href="/login">Login</a></p>
+</div>
+{% endblock %}

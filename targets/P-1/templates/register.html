@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}加入我們 — MiniForum{% endblock %}
+
+{% block content %}
+<div class="form-box">
+  <h1>建立你的帳號 🎉</h1>
+  {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+  {% endif %}
+  <form method="post">
+    <div class="form-group">
+      <label for="username">帳號</label>
+      <input type="text" id="username" name="username" placeholder="取個好記的名字" required autofocus>
+    </div>
+    <div class="form-group">
+      <label for="password">密碼</label>
+      <input type="password" id="password" name="password" placeholder="設定密碼" required>
+    </div>
+    <button type="submit" class="btn btn-full">立刻加入</button>
+  </form>
+  <hr>
+  <p style="text-align:center; font-size:0.85rem; color:#888;">
+    已經有帳號了？<a href="/login" style="color:#1a73e8;">登入</a>
+  </p>
+</div>
+{% endblock %}

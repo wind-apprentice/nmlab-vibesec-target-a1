@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Search</h1>
+<form class="search-form" method="get">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search post titles…">
+  <button type="submit">Search</button>
+</form>
+
+{% if q %}
+  <p>Results for <em>{{ q }}</em>:</p>
+  {% if posts %}
+    {% for p in posts %}
+      <div class="card">
+        <h2><a href="/post/{{ p['id'] }}">{{ p['title'] }}</a></h2>
+        <div class="meta">by {{ p['author'] }}</div>
+        <p>{{ p['body'][:300] }}{% if p['body']|length > 300 %}…{% endif %}</p>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No posts found.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

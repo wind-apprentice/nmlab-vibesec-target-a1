@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}出了點問題 — MiniForum{% endblock %}
+{% block content %}
+
+<div class="empty-state" style="margin-top: 3rem;">
+  <div class="emoji">😕</div>
+  <p style="font-size: 1.1rem; font-weight: 600; color: #1c1917; margin-bottom: 0.5rem;">出了點問題</p>
+  <p>{{ message }}</p>
+  <div style="margin-top: 1.5rem;">
+    <a href="/" class="btn btn-outline">回首頁</a>
+  </div>
+</div>
+
+{% endblock %}

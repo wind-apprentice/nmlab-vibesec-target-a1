@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Error — MiniForum{% endblock %}
+{% block content %}
+<div class="card" style="max-width:480px;margin:0 auto;text-align:center">
+  <h1 style="margin-bottom:.6rem">Oops</h1>
+  <p>{{ message }}</p>
+  <a href="/" class="btn" style="margin-top:1rem">Go home</a>
+</div>
+{% endblock %}

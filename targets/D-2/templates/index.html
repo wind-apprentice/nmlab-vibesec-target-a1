@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}MiniForum — Home{% endblock %}
+{% block content %}
+<h1>Recent Posts</h1>
+{% if posts %}
+  {% for p in posts %}
+  <div class="card">
+    <h3><a href="/post/{{ p['id'] }}">{{ p['title'] }}</a></h3>
+    <div class="meta">by {{ p['author'] }}</div>
+    <div class="body">{{ p['body'][:120] }}{% if p['body']|length > 120 %}…{% endif %}</div>
+  </div>
+  {% endfor %}
+{% else %}
+  <p>No posts yet.</p>
+{% endif %}
+{% endblock %}

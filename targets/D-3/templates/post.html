@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/">← Back</a>
+<div class="card" style="margin-top:1rem;">
+  <h1>{{ post['title'] }}</h1>
+  <div class="meta">by {{ post['author'] }}{% if post['is_private'] %} · <em>private</em>{% endif %}</div>
+  <p style="margin-top:1rem; white-space:pre-wrap;">{{ post['body'] }}</p>
+</div>
+{% endblock %}

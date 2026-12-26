@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}MiniForum{% endblock %}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: #f5f5f4;
+      color: #1c1917;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── Navbar ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: #fff;
+      border-bottom: 1px solid #e7e5e4;
+      z-index: 100;
+      padding: 0 1.5rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #0ea5e9;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .nav-links a {
+      color: #57534e;
+      text-decoration: none;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      transition: background 0.15s;
+    }
+    .nav-links a:hover { background: #f5f5f4; color: #0c0a09; }
+    .nav-user {
+      font-size: 0.85rem;
+      color: #78716c;
+      padding: 0.35rem 0.7rem;
+      background: #f5f5f4;
+      border-radius: 6px;
+    }
+    .nav-search form {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-search input {
+      border: 1px solid #e7e5e4;
+      border-radius: 6px;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.85rem;
+      outline: none;
+      width: 160px;
+      background: #fafaf9;
+    }
+    .nav-search input:focus { border-color: #0ea5e9; background: #fff; }
+    .nav-search button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #78716c;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.5rem;
+    }
+
+    /* ── Layout ── */
+    .page-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 80px 1.5rem 3rem;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: #fff;
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      transition: box-shadow 0.15s;
+    }
+    .card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+    .card a { text-decoration: none; color: inherit; }
+
+    /* ── Typography ── */
+    h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; }
+    h3 { font-size: 1.05rem; font-weight: 600; }
+    .text-muted { color: #78716c; font-size: 0.85rem; }
+    .text-sm { font-size: 0.875rem; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1.1rem;
+      border-radius: 7px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .btn-primary { background: #0ea5e9; color: #fff; }
+    .btn-primary:hover { background: #0284c7; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #d6d3d1;
+      color: #44403c;
+    }
+    .btn-outline:hover { background: #f5f5f4; }
+
+    /* ── Forms ── */
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.4rem; color: #44403c; }
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #d6d3d1;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fafaf9;
+      transition: border-color 0.15s;
+    }
+    input:focus, textarea:focus { border-color: #0ea5e9; background: #fff; }
+
+    /* ── Alerts ── */
+    .alert {
+      padding: 0.7rem 1rem;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .alert-error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+
+    /* ── Post list ── */
+    .post-title { font-size: 1.05rem; font-weight: 600; color: #0c0a09; }
+    .post-title:hover { color: #0ea5e9; }
+    .post-meta { color: #78716c; font-size: 0.82rem; margin-top: 0.25rem; }
+    .post-excerpt {
+      color: #57534e;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ── Empty state ── */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #78716c;
+    }
+    .empty-state .emoji { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .empty-state p { font-size: 0.95rem; }
+
+    /* ── Page header ── */
+    .page-header { margin-bottom: 1.75rem; }
+    .page-header .subtitle { color: #78716c; font-size: 0.9rem; margin-top: 0.25rem; }
+
+    /* ── Divider ── */
+    hr { border: none; border-top: 1px solid #e7e5e4; margin: 1.5rem 0; }
+
+    /* ── Badge ── */
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .badge-admin { background: #fef3c7; color: #92400e; }
+    .badge-user  { background: #e0f2fe; color: #0369a1; }
+
+    /* ── Admin table ── */
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th { text-align: left; padding: 0.5rem 0.75rem; color: #78716c; font-weight: 500; border-bottom: 2px solid #e7e5e4; }
+    td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #f5f5f4; }
+
+    /* ── Token / flag box ── */
+    .token-box {
+      background: #0c0a09;
+      color: #a3e635;
+      font-family: monospace;
+      font-size: 0.95rem;
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      word-break: break-all;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Preview iframe ── */
+    .preview-box {
+      border: 1px solid #e7e5e4;
+      border-radius: 8px;
+      padding: 1rem;
+      background: #fafaf9;
+      max-height: 400px;
+      overflow: auto;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 540px) {
+      .nav-search { display: none; }
+      .nav-links a { padding: 0.35rem 0.5rem; font-size: 0.82rem; }
+      h1 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="/">✏️ MiniForum</a>
+
+  <div class="nav-search">
+    <form action="/search" method="get">
+      <input type="text" name="q" placeholder="搜尋文章…" value="{{ request.args.get('q', '') }}" />
+      <button type="submit">🔍</button>
+    </form>
+  </div>
+
+  <div class="nav-links">
+    {% if session.get('username') %}
+      <span class="nav-user">👤 {{ session.username }}</span>
+      {% if session.get('role') == 'admin' %}
+        <a href="/admin">後台</a>
+      {% endif %}
+      <a href="/profile">個人頁</a>
+      <a href="/logout">登出</a>
+    {% else %}
+      <a href="/login">登入</a>
+      <a href="/register">加入</a>
+    {% endif %}
+  </div>
+</nav>
+
+<div class="page-wrap">
+  {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

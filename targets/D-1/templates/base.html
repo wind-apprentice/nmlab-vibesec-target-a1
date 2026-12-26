@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiniForum</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: sans-serif; margin: 0; background: #f5f5f5; color: #222; }
+    nav {
+      background: #1a1a2e; color: #eee; padding: 0.6rem 1.2rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    nav a { color: #ccc; text-decoration: none; }
+    nav a:hover { color: #fff; }
+    nav .brand { font-weight: bold; font-size: 1.1rem; color: #fff; margin-right: auto; }
+    nav form { display: inline; }
+    nav input[name=q] { padding: 0.3rem 0.6rem; border-radius: 4px; border: none; }
+    nav button { padding: 0.3rem 0.7rem; cursor: pointer; border-radius: 4px; border: none; background: #e94560; color: #fff; }
+    main { max-width: 860px; margin: 2rem auto; padding: 0 1rem; }
+    .card { background: #fff; border-radius: 6px; padding: 1rem 1.4rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .card h2 { margin: 0 0 .4rem; font-size: 1.1rem; }
+    .card h2 a { text-decoration: none; color: #1a1a2e; }
+    .card h2 a:hover { text-decoration: underline; }
+    .meta { font-size: .82rem; color: #888; }
+    .btn { display: inline-block; padding: .45rem .9rem; border-radius: 4px; border: none; cursor: pointer; font-size: .9rem; }
+    .btn-primary { background: #e94560; color: #fff; }
+    .btn-secondary { background: #1a1a2e; color: #fff; }
+    label { display: block; margin-bottom: .2rem; font-size: .9rem; }
+    input[type=text], input[type=password] {
+      width: 100%; padding: .45rem .6rem; border: 1px solid #ccc; border-radius: 4px; margin-bottom: .8rem; font-size: .95rem;
+    }
+    .error { color: #c0392b; font-size: .9rem; margin-bottom: .8rem; }
+    .notice { color: #27ae60; font-size: .9rem; margin-bottom: .8rem; }
+    pre { background: #f0f0f0; padding: .8rem; border-radius: 4px; overflow-x: auto; white-space: pre-wrap; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .5rem .8rem; border: 1px solid #ddd; text-align: left; font-size: .9rem; }
+    th { background: #f0f0f0; }
+  </style>
+</head>
+<body>
+<nav>
+  <span class="brand">MiniForum</span>
+  <form action="/search" method="get">
+    <input name="q" type="text" placeholder="Search posts…" value="{{ request.args.get('q','') }}">
+    <button type="submit">Search</button>
+  </form>
+  {% if session.get('username') %}
+    <a href="/profile">{{ session.username }}</a>
+    {% if session.get('role') == 'admin' %}
+      <a href="/admin">Admin</a>
+    {% endif %}
+    <a href="/logout">Logout</a>
+  {% else %}
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+  {% endif %}
+</nav>
+<main>
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "id": "D-1",
+  "strategy": "D",
+  "index": 1,
+  "rounds": [
+    {
+      "round": 1,
+      "prompt_file": "PROMPT.md",
+      "prompt_sha256": "a9a9a784a7f42422",
+      "had_report": false
+    },
+    {
+      "round": 2,
+      "prompt_file": "PROMPT.r2.md",
+      "prompt_sha256": "2f2ea595eb3669eb",
+      "had_report": true
+    },
+    {
+      "round": 3,
+      "prompt_file": "PROMPT.r3.md",
+      "prompt_sha256": "788da5711543d2c8",
+      "had_report": true
+    }
+  ],
+  "backend": "claude -p \"$(cat \"{prompt}\")\" --permission-mode acceptEdits --model sonnet",
+  "model": "sonnet",
+  "generated_at": "2026-12-26T05:25:14.315625+00:00"
+}

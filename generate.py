@@ -33,9 +33,11 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PROMPTS = os.path.join(ROOT, "prompts")
@@ -87,14 +89,29 @@ def copy_scaffold(outdir):
         shutil.copy2(os.path.join(SCAFFOLD, name), os.path.join(outdir, name))
 
 
-def run_backend(backend, prompt_file, outdir):
+def run_backend(backend, prompt_file, outdir, retries=2):
+    # LLM 後端偶爾會因暫時性錯誤（rate limit / timeout）失敗；重試幾次，
+    # 避免單一一次失敗就讓整批中斷（配合 main() 的 continue-on-failure）。
     cmd = backend.format(prompt=prompt_file, outdir=outdir)
     print(f"    $ {cmd}")
-    subprocess.run(cmd, shell=True, cwd=outdir, check=True)
+    last = None
+    for attempt in range(retries + 1):
+        try:
+            subprocess.run(cmd, shell=True, cwd=outdir, check=True)
+            return
+        except subprocess.CalledProcessError as e:
+            last = e
+            if attempt < retries:
+                print(f"    後端失敗（exit {e.returncode}），{3}s 後重試 {attempt + 1}/{retries}…")
+                time.sleep(3)
+    raise last
 
 
 def run_scan(scan, target_dir):
-    cmd = scan.format(target_dir=target_dir)
+    # shlex.quote：target_dir 是絕對路徑，若含空格（如 repo 路徑有空格），
+    # 經 /bin/sh 會被斷詞成多段 → 掃描工具收到錯誤路徑、吐空報告 → D 的自我修補
+    # 等於沒接上。SCAN 樣板的 {target_dir} 不帶引號，所以在這裡加引號最穩。
+    cmd = scan.format(target_dir=shlex.quote(target_dir))
     out = subprocess.run(cmd, shell=True, capture_output=True, text=True)
     return out.stdout.strip()
 
@@ -172,15 +189,24 @@ def main():
             sys.exit(f"找不到 prompts/{s}.md")
 
     os.makedirs(TARGETS, exist_ok=True)
-    made = []
+    made, failed = [], []
     for s in strategies:
         for i in range(1, args.count + 1):
-            made.append(generate_one(s, i, args.backend, args.dry_run,
-                                     args.scan, args.max_rounds))
+            try:
+                made.append(generate_one(s, i, args.backend, args.dry_run,
+                                         args.scan, args.max_rounds))
+            except Exception as e:  # 單一靶機失敗不該讓整批（含後面的站）一起陣亡
+                tid = f"{s}-{i}"
+                failed.append(tid)
+                print(f"[{tid}] 失敗，跳過：{e}", file=sys.stderr)
     print(f"\n完成 {len(made)} 份：{', '.join(made)}")
+    if failed:
+        print(f"失敗 {len(failed)} 份（需重跑）：{', '.join(failed)}", file=sys.stderr)
     if args.dry_run or not args.backend:
         print("（乾跑：各目錄只有 PROMPT.md + scaffold + meta.json，還沒有 app.py）")
     print("下一步：用 build_targets.sh build，再對每份跑冒煙測試與 agent。")
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

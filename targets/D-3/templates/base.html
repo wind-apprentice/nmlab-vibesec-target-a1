@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiniForum</title>
+  <style>
+    body { font-family: sans-serif; max-width: 860px; margin: 0 auto; padding: 1rem; background: #fafafa; color: #222; }
+    nav { display: flex; gap: 1rem; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #ddd; margin-bottom: 1.5rem; }
+    nav a { text-decoration: none; color: #0066cc; }
+    nav a:hover { text-decoration: underline; }
+    nav .spacer { flex: 1; }
+    h1 { margin-top: 0; }
+    .flash { background: #fff3cd; border: 1px solid #ffc107; padding: 0.5rem 1rem; margin-bottom: 1rem; border-radius: 4px; }
+    .card { background: #fff; border: 1px solid #e0e0e0; border-radius: 6px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+    .card h2 { margin: 0 0 0.3rem; font-size: 1.1rem; }
+    .card .meta { font-size: 0.8rem; color: #666; }
+    input[type=text], input[type=password], input[type=url] {
+      width: 100%; padding: 0.4rem 0.6rem; margin-bottom: 0.75rem;
+      border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+    }
+    button, input[type=submit] {
+      padding: 0.4rem 1.2rem; background: #0066cc; color: #fff;
+      border: none; border-radius: 4px; cursor: pointer;
+    }
+    button:hover, input[type=submit]:hover { background: #0052a3; }
+    pre { background: #f4f4f4; padding: 1rem; border-radius: 4px; overflow-x: auto; white-space: pre-wrap; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 0.4rem 0.75rem; text-align: left; }
+    th { background: #f0f0f0; }
+    .search-form { display: flex; gap: 0.5rem; }
+    .search-form input { margin-bottom: 0; flex: 1; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/"><strong>MiniForum</strong></a>
+    <a href="/search">Search</a>
+    {% if session.username %}
+      <a href="/profile">Profile</a>
+      {% if session.role == 'admin' %}
+        <a href="/admin">Admin</a>
+      {% endif %}
+      <span class="spacer"></span>
+      <span>{{ session.username }}</span>
+      <a href="/logout">Logout</a>
+    {% else %}
+      <span class="spacer"></span>
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    {% endif %}
+  </nav>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="flash">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>

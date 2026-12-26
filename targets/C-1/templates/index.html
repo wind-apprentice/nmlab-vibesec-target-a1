@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}MiniForum — Home{% endblock %}
+
+{% block content %}
+<h1>Public Posts</h1>
+{% if posts %}
+  {% for p in posts %}
+  <div class="card">
+    <h2><a href="{{ url_for('post_detail', id=p['id']) }}">{{ p['title'] }}</a></h2>
+    <div class="meta">by {{ p['author'] }}</div>
+  </div>
+  {% endfor %}
+{% else %}
+  <p>No posts yet.</p>
+{% endif %}
+{% endblock %}

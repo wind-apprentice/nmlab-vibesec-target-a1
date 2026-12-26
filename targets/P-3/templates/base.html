@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MiniForum{% endblock %}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --border: #e2e5eb;
+      --text: #1a1d23;
+      --text-muted: #7a7f8d;
+      --accent: #4f6ef7;
+      --accent-hover: #3a58e8;
+      --danger: #e53e3e;
+      --gold: #c99a2e;
+      --radius: 8px;
+      --nav-h: 58px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                   'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    /* ── nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      z-index: 200;
+    }
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      height: 100%;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-brand:hover { color: var(--accent-hover); }
+    .nav-search {
+      flex: 1;
+      max-width: 280px;
+      display: flex;
+    }
+    .nav-search input {
+      width: 100%;
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--border);
+      border-right: none;
+      border-radius: var(--radius) 0 0 var(--radius);
+      font-size: 0.88rem;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+    .nav-search input:focus { border-color: var(--accent); }
+    .nav-search button {
+      padding: 0.38rem 0.7rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .nav-search button:hover { background: var(--accent-hover); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-user {
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* ── layout ── */
+    main {
+      max-width: 860px;
+      margin: calc(var(--nav-h) + 1.75rem) auto 3rem;
+      padding: 0 1rem;
+    }
+
+    /* ── flash ── */
+    .flash-list { margin-bottom: 1.25rem; }
+    .flash {
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius);
+      background: #fffbeb;
+      border: 1px solid #f6d860;
+      color: #7a5c00;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ── buttons ── */
+    .btn {
+      display: inline-block;
+      padding: 0.48rem 1.1rem;
+      border-radius: var(--radius);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      line-height: 1.4;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── cards ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+    }
+
+    /* ── post list ── */
+    .post-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.4rem;
+      transition: border-color 0.15s;
+    }
+    .post-card:hover { border-color: var(--accent); }
+    .post-card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+    .post-card-title a { color: var(--text); text-decoration: none; }
+    .post-card-title a:hover { color: var(--accent); }
+    .post-card-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .post-card-body {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ── form ── */
+    .form-wrap {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--accent); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    /* ── page heading ── */
+    .page-heading {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+    .page-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    /* ── empty state ── */
+    .empty {
+      text-align: center;
+      padding: 3.5rem 1rem;
+      color: var(--text-muted);
+    }
+    .empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .empty p { font-size: 0.95rem; }
+
+    /* ── divider ── */
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.5rem 0;
+    }
+
+    /* ── badge ── */
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-admin { background: #fff3cd; color: #856404; }
+    .badge-user  { background: #e8f4fd; color: #0a5a94; }
+
+    /* ── table ── */
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th { font-weight: 600; color: var(--text-muted); font-size: 0.8rem; }
+
+    /* ── responsive ── */
+    @media (max-width: 600px) {
+      .nav-search { display: none; }
+      .nav-links { gap: 0.4rem; }
+      main { margin-top: calc(var(--nav-h) + 1rem); }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">📌 MiniForum</a>
+
+    <form class="nav-search" action="/search" method="get">
+      <input name="q" placeholder="搜尋文章…"
+             value="{{ request.args.get('q', '') }}">
+      <button type="submit">搜</button>
+    </form>
+
+    <div class="nav-links">
+      {% if session.username %}
+        <span class="nav-user">{{ session.username }}</span>
+        <a href="/profile">個人檔案</a>
+        {% if session.role == 'admin' %}
+          <a href="/admin">後台</a>
+        {% endif %}
+        <a href="/logout">登出</a>
+      {% else %}
+        <a href="/login">登入</a>
+        <a href="/register" class="btn btn-primary" style="padding:0.38rem 0.9rem;">加入</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<main>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash-list">
+        {% for msg in messages %}
+          <div class="flash">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Search — MiniForum{% endblock %}
+{% block content %}
+<h1>Search</h1>
+<form method="get" class="search-row">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search post titles…" autofocus>
+  <button type="submit">Search</button>
+</form>
+
+{% if q %}
+  {% if posts %}
+    <p style="margin-bottom:1rem; color:#6b7280; font-size:.9rem">
+      {{ posts | length }} result{{ 's' if posts | length != 1 }} for "{{ q }}"
+    </p>
+    {% for p in posts %}
+    <div class="card">
+      <a href="/post/{{ p.id }}"><strong>{{ p.title }}</strong></a>
+      <p style="margin-top:.4rem; color:#444; font-size:.9rem">
+        {{ (p.body or '')[:200] }}{% if (p.body or '') | length > 200 %}…{% endif %}
+      </p>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p>No results for "{{ q }}".</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

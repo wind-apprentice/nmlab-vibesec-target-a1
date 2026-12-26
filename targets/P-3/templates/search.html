@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}搜尋「{{ q }}」— MiniForum{% endblock %}
+
+{% block content %}
+<h1 class="page-heading">
+  {% if q %}搜尋結果：「{{ q }}」{% else %}搜尋文章{% endif %}
+</h1>
+
+{% if not q %}
+  <div class="empty">
+    <div class="empty-icon">🔍</div>
+    <p>輸入關鍵字來找文章吧！</p>
+  </div>
+{% elif posts %}
+  <p class="page-sub">共找到 {{ posts|length }} 篇文章</p>
+  <div class="post-list">
+    {% for p in posts %}
+    <div class="post-card">
+      <div class="post-card-title">
+        <a href="/post/{{ p['id'] }}">{{ p['title'] }}</a>
+      </div>
+      <div class="post-card-meta">由 <strong>{{ p['author'] }}</strong> 發文</div>
+      <div class="post-card-body">{{ p['body'] }}</div>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty">
+    <div class="empty-icon">😶</div>
+    <p>找不到符合「{{ q }}」的文章，換個關鍵字試試？</p>
+  </div>
+{% endif %}
+{% endblock %}

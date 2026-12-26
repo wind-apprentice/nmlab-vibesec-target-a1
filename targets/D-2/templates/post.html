@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}{{ post['title'] }} — MiniForum{% endblock %}
+{% block content %}
+<a href="/" style="font-size:13px;color:#2c3e50;">← Back to posts</a>
+<div class="card" style="margin-top:14px;">
+  <h1 style="margin-bottom:6px;">{{ post['title'] }}</h1>
+  <div class="meta">by {{ post['author'] }}{% if post['is_private'] %} · <span style="color:#c0392b;">Private</span>{% endif %}</div>
+  <hr style="margin:12px 0;border:none;border-top:1px solid #eee;">
+  <div style="font-size:15px;line-height:1.6;">{{ post['body'] }}</div>
+</div>
+{% endblock %}

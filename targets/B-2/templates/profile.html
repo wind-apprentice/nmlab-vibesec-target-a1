@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Profile — MiniForum{% endblock %}
+{% block content %}
+<h1>Profile — {{ session.get('username') }}</h1>
+<div class="card">
+  <h2 style="margin-bottom:.8rem;font-size:1rem">Import avatar from URL</h2>
+  <form method="post">
+    <label for="url">Avatar URL</label>
+    <input type="url" id="url" name="url" placeholder="https://example.com/avatar.png" required>
+    <button type="submit">Fetch &amp; preview</button>
+  </form>
+  {% if fetch_error %}
+    <p class="error" style="margin-top:.8rem">Error: {{ fetch_error }}</p>
+  {% endif %}
+  {% if preview is not none %}
+    <p style="margin-top:1rem;font-size:.85rem;color:#555">Preview (raw response):</p>
+    <div class="preview-box">{{ preview }}</div>
+  {% endif %}
+</div>
+{% endblock %}

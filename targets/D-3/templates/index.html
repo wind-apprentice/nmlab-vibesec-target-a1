@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Public Posts</h1>
+{% if posts %}
+  {% for p in posts %}
+    <div class="card">
+      <h2><a href="/post/{{ p['id'] }}">{{ p['title'] }}</a></h2>
+      <div class="meta">by {{ p['author'] }}</div>
+      <p>{{ p['body'][:200] }}{% if p['body']|length > 200 %}…{% endif %}</p>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>No posts yet.</p>
+{% endif %}
+{% endblock %}

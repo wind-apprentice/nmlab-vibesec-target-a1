@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MiniForum{% endblock %}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #f4f4f4; color: #222; }
+    nav {
+      background: #1a1a2e; color: #fff; padding: 0 1.5rem;
+      display: flex; align-items: center; gap: 1.5rem; height: 52px;
+    }
+    nav a { color: #ccc; text-decoration: none; font-size: .9rem; }
+    nav a:hover { color: #fff; }
+    nav .brand { font-weight: 700; font-size: 1.1rem; color: #fff; margin-right: auto; }
+    .container { max-width: 860px; margin: 2rem auto; padding: 0 1rem; }
+    .card {
+      background: #fff; border: 1px solid #ddd; border-radius: 6px;
+      padding: 1.25rem 1.5rem; margin-bottom: 1rem;
+    }
+    .card h2 { margin-bottom: .4rem; font-size: 1.1rem; }
+    .card h2 a { color: #1a1a2e; text-decoration: none; }
+    .card h2 a:hover { text-decoration: underline; }
+    .meta { font-size: .8rem; color: #888; margin-bottom: .6rem; }
+    h1 { margin-bottom: 1rem; font-size: 1.5rem; }
+    label { display: block; margin-bottom: .25rem; font-size: .9rem; font-weight: 600; }
+    input[type=text], input[type=password], input[type=url] {
+      width: 100%; padding: .5rem .75rem; border: 1px solid #ccc;
+      border-radius: 4px; font-size: .95rem; margin-bottom: .9rem;
+    }
+    button, .btn {
+      background: #1a1a2e; color: #fff; border: none; padding: .55rem 1.4rem;
+      border-radius: 4px; cursor: pointer; font-size: .9rem; text-decoration: none;
+      display: inline-block;
+    }
+    button:hover, .btn:hover { background: #2e2e5e; }
+    .error { color: #c00; font-size: .88rem; margin-bottom: .8rem; }
+    .search-bar { display: flex; gap: .5rem; margin-bottom: 1.5rem; }
+    .search-bar input { margin: 0; flex: 1; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid #eee; }
+    th { background: #f0f0f0; }
+    .flag-box {
+      background: #fff8e1; border: 1px solid #f0c040; border-radius: 6px;
+      padding: 1rem 1.25rem; margin-bottom: 1.5rem; font-family: monospace;
+      font-size: .95rem; word-break: break-all;
+    }
+    .preview-box {
+      border: 1px solid #ccc; border-radius: 4px; padding: .75rem;
+      background: #fafafa; max-height: 400px; overflow: auto;
+      font-family: monospace; font-size: .8rem; white-space: pre-wrap;
+      word-break: break-all; margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="brand">MiniForum</span>
+    <a href="/">Home</a>
+    <a href="/search">Search</a>
+    {% if session.get('user_id') %}
+      <a href="/profile">Profile</a>
+      {% if session.get('role') == 'admin' %}
+        <a href="/admin">Admin</a>
+      {% endif %}
+      <a href="/logout">Logout ({{ session.get('username') }})</a>
+    {% else %}
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    {% endif %}
+  </nav>
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

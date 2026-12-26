@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Profile — MiniForum{% endblock %}
+{% block content %}
+<h1>Profile</h1>
+<p>Logged in as <strong>{{ session.username }}</strong> ({{ session.role }})</p>
+
+<section style="margin-top:32px">
+  <h2>Import avatar from URL</h2>
+  <p style="font-size:13px;color:#555">Provide a public URL to an image. The image will be fetched and previewed.</p>
+  <form method="post" style="max-width:500px">
+    <label for="url">Image URL</label>
+    <input id="url" name="url" type="url" placeholder="https://example.com/avatar.png">
+    <div style="margin-top:12px">
+      <button type="submit">Fetch &amp; preview</button>
+    </div>
+  </form>
+
+  {% if error %}
+    <div class="flash error" style="margin-top:16px">{{ error }}</div>
+  {% endif %}
+
+  {% if preview_data %}
+    <div style="margin-top:20px">
+      <p style="font-size:13px;font-weight:600">Preview:</p>
+      <img src="{{ preview_data }}" alt="Avatar preview"
+           style="max-width:200px;max-height:200px;border:1px solid #ddd;border-radius:4px;display:block">
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

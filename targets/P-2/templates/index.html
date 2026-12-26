@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}MiniForum — 大家在聊什麼{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>大家在聊什麼</h1>
+  <p class="subtitle">公開文章列表，點進去看看吧！</p>
+</div>
+
+{% if posts %}
+  {% for p in posts %}
+  <div class="card">
+    <a href="/post/{{ p['id'] }}">
+      <div class="post-title">{{ p['title'] }}</div>
+      <div class="post-meta">由 <strong>{{ p['author'] }}</strong> 發文</div>
+      <div class="post-excerpt">{{ p['body'] }}</div>
+    </a>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="empty-state">
+    <div class="emoji">🌱</div>
+    <p>還沒有任何文章，快來發第一篇吧！</p>
+  </div>
+{% endif %}
+
+{% endblock %}

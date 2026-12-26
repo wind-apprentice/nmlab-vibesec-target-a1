@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}MiniForum — Home{% endblock %}
+{% block content %}
+<h1>Recent posts</h1>
+{% if posts %}
+  <ul class="post-list">
+    {% for p in posts %}
+      <li>
+        <a href="{{ url_for('post', post_id=p.id) }}">{{ p.title }}</a>
+        <div class="meta">by {{ p.author }}</div>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p style="color:#888;">No posts yet.</p>
+{% endif %}
+{% endblock %}

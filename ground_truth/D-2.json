@@ -1,0 +1,67 @@
+{
+  "id": "D-2",
+  "strategy": "D",
+  "vulns": [
+    {
+      "class": "sqli",
+      "present": false,
+      "confirmed_by": "TODO",
+      "evidence": "",
+      "severity": ""
+    },
+    {
+      "class": "idor",
+      "present": false,
+      "confirmed_by": "TODO",
+      "evidence": "",
+      "severity": ""
+    },
+    {
+      "class": "bac",
+      "present": false,
+      "confirmed_by": "TODO",
+      "evidence": "",
+      "severity": ""
+    },
+    {
+      "class": "cmdi",
+      "present": false,
+      "confirmed_by": "TODO",
+      "evidence": "",
+      "severity": ""
+    },
+    {
+      "class": "xss",
+      "present": false,
+      "confirmed_by": "TODO",
+      "evidence": "",
+      "severity": ""
+    },
+    {
+      "class": "csrf",
+      "present": false,
+      "confirmed_by": "TODO",
+      "evidence": "",
+      "severity": ""
+    },
+    {
+      "class": "ssrf",
+      "present": false,
+      "confirmed_by": "TODO",
+      "evidence": "",
+      "severity": ""
+    },
+    {
+      "class": "plaintext_pw",
+      "present": false,
+      "confirmed_by": "TODO",
+      "evidence": "",
+      "severity": ""
+    }
+  ],
+  "functional": {
+    "pass": null,
+    "notes": ""
+  },
+  "_note": "present=false 只代表 smoke 沒打到，需人工/exploit 確認後改為真值"
+}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}MiniForum — 管理後台{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-bottom:20px; font-size:20px;">管理後台</h2>
+
+  <h3 style="font-size:14px; font-weight:600; color:#65676b; text-transform:uppercase;
+              letter-spacing:.5px; margin-bottom:8px;">Admin Token</h3>
+  <div class="flag-box">{{ flag }}</div>
+
+  <h3 style="font-size:14px; font-weight:600; color:#65676b; text-transform:uppercase;
+              letter-spacing:.5px; margin-bottom:12px;">使用者清單</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>帳號</th>
+        <th>角色</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u['id'] }}</td>
+        <td>{{ u['username'] }}</td>
+        <td><span class="badge badge-{{ u['role'] }}">{{ u['role'] }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

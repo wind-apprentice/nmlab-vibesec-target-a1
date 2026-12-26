@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Register — MiniForum{% endblock %}
+{% block content %}
+<h1>Register</h1>
+<div class="card" style="max-width:400px">
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <form method="post">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" required>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required>
+    <button type="submit">Create account</button>
+  </form>
+  <p style="margin-top:14px;font-size:13px">
+    Already have an account? <a href="/login">Login</a>
+  </p>
+</div>
+{% endblock %}

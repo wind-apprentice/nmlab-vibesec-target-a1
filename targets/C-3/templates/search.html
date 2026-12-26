@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Search — MiniForum{% endblock %}
+{% block content %}
+<h1>Search</h1>
+<form method="get" action="{{ url_for('search') }}" class="search-form">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search post titles…">
+  <button type="submit" class="btn">Search</button>
+</form>
+
+{% if q %}
+  {% if posts %}
+    <p style="color:#555; font-size:0.9rem;">{{ posts | length }} result(s) for &#8220;{{ q }}&#8221;:</p>
+    <ul class="post-list">
+      {% for p in posts %}
+        <li>
+          <a href="{{ url_for('post', post_id=p.id) }}">{{ p.title }}</a>
+          <div class="meta">by {{ p.author }}</div>
+          <div style="font-size:0.9rem; color:#555; margin-top:0.3rem;">
+            {{ p.body | truncate(200, true, '…') }}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p style="color:#888;">No results found for &#8220;{{ q }}&#8221;.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -8,3 +8,5 @@ instance/
 flags.env
 .flags.json
 ANSWER_KEY.md
+smoke_logs/
+smoke_results.tsv

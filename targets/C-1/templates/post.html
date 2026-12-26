@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ post['title'] }} — MiniForum{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('index') }}" style="font-size:.88rem">← Back to home</a>
+<div class="card" style="margin-top:1rem">
+  <h1 style="margin-bottom:.3rem">{{ post['title'] }}</h1>
+  <div class="meta" style="margin-bottom:1rem">
+    by {{ post['author'] }}
+    {% if post['is_private'] %}
+      &nbsp;<span class="badge badge-admin">private</span>
+    {% endif %}
+  </div>
+  <div style="white-space:pre-wrap;line-height:1.6">{{ post['body'] }}</div>
+</div>
+{% endblock %}

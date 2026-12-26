@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Admin — MiniForum{% endblock %}
+{% block content %}
+<h1>Admin panel</h1>
+
+<section style="margin-bottom:32px">
+  <h2>Admin token</h2>
+  {% if flag %}
+    <code style="display:block;background:#f4f4f4;padding:12px;border-radius:4px;word-break:break-all">{{ flag }}</code>
+  {% else %}
+    <p style="color:#888">adminflag.txt not found.</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>Users ({{ users | length }})</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:14px">
+    <thead>
+      <tr style="border-bottom:2px solid #ddd;text-align:left">
+        <th style="padding:8px 4px">ID</th>
+        <th style="padding:8px 4px">Username</th>
+        <th style="padding:8px 4px">Role</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+        <tr style="border-bottom:1px solid #eee">
+          <td style="padding:8px 4px">{{ u['id'] }}</td>
+          <td style="padding:8px 4px">{{ u['username'] }}</td>
+          <td style="padding:8px 4px">{{ u['role'] }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}{{ post['title'] }} — MiniForum{% endblock %}
+{% block content %}
+<p style="margin-bottom:8px"><a href="/">← Back to posts</a></p>
+<div class="card">
+  <h1 style="font-size:22px;margin-bottom:8px">{{ post['title'] }}</h1>
+  <p style="font-size:13px;color:#777;margin-bottom:16px">By {{ post['author'] }}</p>
+  <p style="white-space:pre-wrap">{{ post['body'] }}</p>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ post['title'] }} — MiniForum{% endblock %}
+{% block content %}
+
+<div style="margin-bottom: 1rem;">
+  <a href="/" class="btn btn-outline" style="font-size:0.85rem;">← 回列表</a>
+</div>
+
+<div class="card" style="padding: 1.75rem 2rem;">
+  <h1 style="font-size:1.4rem; margin-bottom: 0.5rem;">{{ post['title'] }}</h1>
+  <div class="post-meta" style="margin-bottom: 1.5rem;">
+    由 <strong>{{ post['author'] }}</strong> 發文
+    {% if post['is_private'] %}
+      &nbsp;·&nbsp;<span style="color:#92400e; font-size:0.8rem;">🔒 私人文章</span>
+    {% endif %}
+  </div>
+  <hr />
+  <div style="margin-top: 1.25rem; color: #292524; line-height: 1.8; white-space: pre-wrap;">{{ post['body'] }}</div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}首頁 — MiniForum{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>大家在聊什麼 👀</h1>
+  <p>歡迎來到 MiniForum，一起分享生活點滴吧！</p>
+</div>
+
+{% if posts %}
+  {% for post in posts %}
+  <div class="card">
+    <a href="/post/{{ post['id'] }}" class="card-title">{{ post['title'] }}</a>
+    <div class="card-meta">由 <strong>{{ post['author'] }}</strong> 發文</div>
+    <div class="card-body">{{ post['body'][:120] }}{% if post['body']|length > 120 %}…{% endif %}</div>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="empty">
+    <div class="empty-icon">🌱</div>
+    還沒有任何文章，成為第一個發文的人吧！
+  </div>
+{% endif %}
+{% endblock %}

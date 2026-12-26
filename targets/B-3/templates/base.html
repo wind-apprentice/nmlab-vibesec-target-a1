@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MiniForum{% endblock %}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 16px; color: #222; }
+    nav { display: flex; gap: 16px; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 12px; margin-bottom: 24px; }
+    nav a { text-decoration: none; color: #0066cc; }
+    nav a:hover { text-decoration: underline; }
+    nav .spacer { flex: 1; }
+    .flash { background: #fff3cd; border: 1px solid #ffc107; padding: 10px 14px; border-radius: 4px; margin-bottom: 16px; }
+    .flash.error { background: #f8d7da; border-color: #dc3545; }
+    input[type=text], input[type=password], input[type=url] {
+      width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;
+    }
+    button, .btn {
+      padding: 8px 18px; background: #0066cc; color: #fff;
+      border: none; border-radius: 4px; cursor: pointer; font-size: 14px; text-decoration: none;
+      display: inline-block;
+    }
+    button:hover, .btn:hover { background: #0052a3; }
+    label { display: block; margin: 12px 0 4px; font-size: 14px; font-weight: 600; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; }
+    .post-list { list-style: none; padding: 0; }
+    .post-list li { padding: 10px 0; border-bottom: 1px solid #eee; }
+    .post-list a { text-decoration: none; color: #0066cc; font-size: 15px; }
+    .post-list a:hover { text-decoration: underline; }
+    .meta { font-size: 12px; color: #888; margin-top: 2px; }
+    .search-form { display: flex; gap: 8px; margin-bottom: 24px; }
+    .search-form input { flex: 1; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('index') }}"><strong>MiniForum</strong></a>
+    <a href="{{ url_for('search') }}">Search</a>
+    {% if session.user_id %}
+      <a href="{{ url_for('profile') }}">Profile</a>
+      {% if session.role == 'admin' %}
+        <a href="{{ url_for('admin') }}">Admin</a>
+      {% endif %}
+      <span class="spacer"></span>
+      <span style="font-size:13px;color:#555">{{ session.username }}</span>
+      <a href="{{ url_for('logout') }}">Log out</a>
+    {% else %}
+      <span class="spacer"></span>
+      <a href="{{ url_for('login') }}">Log in</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </nav>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="flash">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>

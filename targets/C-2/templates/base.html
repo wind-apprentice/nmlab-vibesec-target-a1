@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MiniForum{% endblock %}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f2f2f2; color: #222; line-height: 1.6; }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav {
+      background: #1e1b4b; color: #e0e7ff;
+      padding: .65rem 1.5rem;
+      display: flex; gap: 1.25rem; align-items: center;
+    }
+    nav .brand { font-weight: 700; font-size: 1.1rem; margin-right: auto; color: #fff; }
+    nav a { color: #c7d2fe; font-size: .9rem; }
+    nav a:hover { color: #fff; text-decoration: none; }
+
+    main { max-width: 860px; margin: 2rem auto; padding: 0 1rem; }
+
+    .flash {
+      padding: .75rem 1rem; border-radius: 5px; margin-bottom: 1rem;
+      background: #fef9c3; border: 1px solid #ca8a04; color: #713f12;
+    }
+    .flash.error { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 1.25rem; }
+    h2 { font-size: 1.2rem; font-weight: 600; margin-bottom: .75rem; }
+
+    .card {
+      background: #fff; border-radius: 8px; padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem; border: 1px solid #e5e7eb;
+    }
+
+    label { display: block; font-weight: 500; font-size: .9rem; margin-bottom: .3rem; }
+    input[type=text], input[type=password], input[type=url] {
+      width: 100%; padding: .5rem .75rem;
+      border: 1px solid #d1d5db; border-radius: 5px;
+      font-size: 1rem; margin-bottom: .9rem; background: #fafafa;
+    }
+    input:focus { outline: 2px solid #6366f1; border-color: transparent; background: #fff; }
+
+    button, .btn {
+      display: inline-block; padding: .55rem 1.4rem;
+      background: #1e1b4b; color: #fff; border: none;
+      border-radius: 5px; font-size: .95rem; cursor: pointer;
+      text-decoration: none;
+    }
+    button:hover, .btn:hover { background: #312e81; }
+    .btn-sm { padding: .35rem .9rem; font-size: .85rem; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid #f0f0f0; }
+    th { background: #f8fafc; font-weight: 600; font-size: .875rem; }
+
+    .meta { color: #6b7280; font-size: .85rem; margin-top: .25rem; }
+
+    .search-row { display: flex; gap: .5rem; margin-bottom: 1.5rem; }
+    .search-row input { margin: 0; flex: 1; }
+
+    pre {
+      background: #f8fafc; border: 1px solid #e5e7eb;
+      border-radius: 5px; padding: 1rem;
+      overflow-x: auto; white-space: pre-wrap; font-size: .875rem;
+    }
+    code { font-family: ui-monospace, monospace; word-break: break-all; }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/" class="brand">MiniForum</a>
+  <a href="/">Home</a>
+  <a href="/search">Search</a>
+  {% if user %}
+    <a href="/profile">Profile ({{ user.username }})</a>
+    {% if user.role == 'admin' %}<a href="/admin">Admin</a>{% endif %}
+    <a href="/logout">Logout</a>
+  {% else %}
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+  {% endif %}
+</nav>
+<main>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="flash">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

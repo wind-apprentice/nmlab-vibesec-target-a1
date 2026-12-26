@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MiniForum{% endblock %}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f5;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    /* ── Navbar ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+    }
+    .nav-inner {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a73e8;
+      text-decoration: none;
+      margin-right: auto;
+    }
+    nav form.search-form {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    nav input[type=text] {
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.85rem;
+      outline: none;
+      width: 160px;
+      transition: border-color .15s;
+    }
+    nav input[type=text]:focus { border-color: #1a73e8; }
+    .nav-link {
+      font-size: 0.88rem;
+      color: #555;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background .15s;
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: #f0f0f0; color: #222; }
+    .nav-link.active { color: #1a73e8; font-weight: 600; }
+    .nav-btn {
+      font-size: 0.85rem;
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 6px 16px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .15s;
+    }
+    .nav-btn:hover { background: #1558b0; }
+    .nav-user {
+      font-size: 0.85rem;
+      color: #333;
+      font-weight: 500;
+    }
+
+    /* ── Layout ── */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 80px 20px 40px;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid #e8e8e8;
+      padding: 20px 24px;
+      margin-bottom: 14px;
+      transition: box-shadow .15s;
+    }
+    .card:hover { box-shadow: 0 2px 10px rgba(0,0,0,.07); }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #1a73e8;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .card-title:hover { text-decoration: underline; }
+    .card-meta {
+      font-size: 0.8rem;
+      color: #888;
+    }
+    .card-body {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #444;
+      white-space: pre-wrap;
+    }
+
+    /* ── Forms ── */
+    .form-box {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e8e8e8;
+      padding: 32px 36px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    .form-box h1 {
+      font-size: 1.3rem;
+      margin-bottom: 24px;
+      color: #111;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #555;
+      margin-bottom: 6px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color .15s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: #1a73e8; }
+    .btn {
+      display: inline-block;
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .15s;
+    }
+    .btn:hover { background: #1558b0; }
+    .btn-full { width: 100%; text-align: center; }
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+    .btn-secondary:hover { background: #e0e0e0; }
+
+    /* ── Alerts ── */
+    .alert {
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+    .alert-error { background: #fde8e8; color: #b91c1c; }
+    .alert-info  { background: #e8f0fe; color: #1a56db; }
+
+    /* ── Page header ── */
+    .page-header {
+      margin-bottom: 24px;
+    }
+    .page-header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #111;
+    }
+    .page-header p {
+      font-size: 0.9rem;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Empty state ── */
+    .empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: #aaa;
+      font-size: 0.95rem;
+    }
+    .empty-icon { font-size: 2.5rem; margin-bottom: 12px; }
+
+    /* ── Divider ── */
+    hr { border: none; border-top: 1px solid #eee; margin: 20px 0; }
+
+    /* ── Post detail ── */
+    .post-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
+    .post-body { font-size: 0.95rem; color: #333; white-space: pre-wrap; }
+
+    /* ── Admin table ── */
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th { text-align: left; padding: 10px 12px; background: #f9f9f9; color: #555; border-bottom: 1px solid #e8e8e8; }
+    td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; color: #333; }
+    tr:last-child td { border-bottom: none; }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 20px;
+      padding: 2px 10px;
+    }
+    .badge-admin { background: #fde8e8; color: #b91c1c; }
+    .badge-user  { background: #e8f0fe; color: #1a56db; }
+
+    /* ── Flag box ── */
+    .flag-box {
+      background: #fffbea;
+      border: 1px solid #f5e27a;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      color: #7a5c00;
+      word-break: break-all;
+      margin-bottom: 24px;
+    }
+
+    /* ── Preview box ── */
+    .preview-box {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 0.82rem;
+      font-family: monospace;
+      max-height: 400px;
+      overflow: auto;
+      background: #fafafa;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin-top: 16px;
+    }
+
+    /* ── RWD ── */
+    @media (max-width: 600px) {
+      nav input[type=text] { width: 110px; }
+      .form-box { padding: 24px 20px; }
+      .nav-link { padding: 6px 6px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">📋 MiniForum</a>
+    <form class="search-form" action="/search" method="get">
+      <input type="text" name="q" placeholder="搜尋文章…" value="{{ request.args.get('q', '') }}">
+    </form>
+    {% if session.username %}
+      <span class="nav-user">👋 {{ session.username }}</span>
+      {% if session.role == 'admin' %}
+        <a href="/admin" class="nav-link">後台</a>
+      {% endif %}
+      <a href="/profile" class="nav-link">個人檔案</a>
+      <a href="/logout" class="nav-link">登出</a>
+    {% else %}
+      <a href="/login" class="nav-link">登入</a>
+      <a href="/register" class="nav-btn">加入我們</a>
+    {% endif %}
+  </div>
+</nav>
+
+<div class="page">
+  {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}首頁 — MiniForum{% endblock %}
+
+{% block content %}
+<div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:1.5rem;">
+  <h1 class="page-heading" style="margin-bottom:0;">最新文章</h1>
+</div>
+
+{% if posts %}
+  <div class="post-list">
+    {% for p in posts %}
+    <div class="post-card">
+      <div class="post-card-title">
+        <a href="/post/{{ p['id'] }}">{{ p['title'] }}</a>
+      </div>
+      <div class="post-card-meta">由 <strong>{{ p['author'] }}</strong> 發文</div>
+      <div class="post-card-body">{{ p['body'] }}</div>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty">
+    <div class="empty-icon">📭</div>
+    <p>還沒有任何文章，快來發第一篇吧！</p>
+  </div>
+{% endif %}
+{% endblock %}

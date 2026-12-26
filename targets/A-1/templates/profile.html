@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Profile</h2>
+{% if session.username %}
+  <p>Logged in as <strong>{{ session.username }}</strong></p>
+  <h3>Import avatar from URL</h3>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post">
+    <input type="text" name="url" placeholder="https://example.com/avatar.png" style="width:70%">
+    <input type="submit" value="Import">
+  </form>
+  {% if preview is not none %}
+    <h4>Preview</h4>
+    <pre>{{ preview }}</pre>
+  {% endif %}
+{% else %}
+  <p>Please <a href="/login">login</a> to view your profile.</p>
+{% endif %}
+{% endblock %}

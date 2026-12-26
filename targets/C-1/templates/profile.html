@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Profile — MiniForum{% endblock %}
+
+{% block content %}
+<h1>Profile — {{ user['username'] }}</h1>
+<div class="card" style="max-width:520px">
+  <h2>Import avatar from URL</h2>
+  <p style="font-size:.88rem;color:#555;margin-top:0">
+    Paste a public image URL. Only http/https links to public addresses are allowed.
+  </p>
+  <form method="post" action="{{ url_for('profile') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="url">Image URL</label>
+    <input type="url" id="url" name="url" placeholder="https://example.com/avatar.png">
+    <button type="submit" class="btn">Fetch preview</button>
+  </form>
+
+  {% if error %}
+  <div class="error-box" style="margin-top:1rem">{{ error }}</div>
+  {% endif %}
+
+  {% if preview %}
+  <div style="margin-top:1.25rem">
+    <p style="font-size:.88rem;font-weight:600;margin-bottom:.5rem">Preview:</p>
+    <img src="{{ preview }}" alt="Avatar preview"
+         style="max-width:200px;max-height:200px;border:1px solid #ddd;border-radius:4px;display:block">
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

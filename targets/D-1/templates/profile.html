@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width:580px; margin: 0 auto;">
+  <h2 style="margin-top:0;">Profile — {{ session.username }}</h2>
+
+  <h3>Import avatar from URL</h3>
+  <!-- nosemgrep: python.django.security.django-no-csrf-token.django-no-csrf-token -->
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="url">Avatar URL</label>
+    <input type="text" id="url" name="url" placeholder="https://example.com/avatar.png">
+    <button class="btn btn-secondary" type="submit">Fetch &amp; preview</button>
+  </form>
+
+  {% if error %}
+    <p class="error" style="margin-top:.8rem;">{{ error }}</p>
+  {% endif %}
+
+  {% if preview is not none %}
+    <h3 style="margin-top:1.2rem;">Preview</h3>
+    <div style="border:1px solid #ddd; padding:.6rem; border-radius:4px; overflow-x:auto;">
+      <pre style="margin:0;">{{ preview }}</pre>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

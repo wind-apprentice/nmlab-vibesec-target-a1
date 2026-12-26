@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}管理後台 — MiniForum{% endblock %}
+
+{% block content %}
+<h1 class="page-heading">🛠 管理後台</h1>
+
+<div class="card" style="margin-bottom:1.5rem;">
+  <h2 style="font-size:1rem;font-weight:600;color:var(--text-muted);margin-bottom:0.75rem;">
+    Admin token
+  </h2>
+  {% if flag %}
+    <code style="
+      display:block;
+      background:#f0f4ff;
+      border:1px solid #c7d4f7;
+      border-radius:6px;
+      padding:0.75rem 1rem;
+      font-size:0.9rem;
+      word-break:break-all;
+      color:#2d3a9e;
+    ">{{ flag }}</code>
+  {% else %}
+    <p style="color:var(--text-muted);font-size:0.9rem;">
+      找不到 instance/adminflag.txt 喔。
+    </p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2 style="font-size:1rem;font-weight:600;color:var(--text-muted);margin-bottom:1rem;">
+    使用者清單（共 {{ users|length }} 人）
+  </h2>
+  {% if users %}
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>帳號</th>
+        <th>身分</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td style="color:var(--text-muted);">{{ u['id'] }}</td>
+        <td>{{ u['username'] }}</td>
+        <td>
+          {% if u['role'] == 'admin' %}
+            <span class="badge badge-admin">admin</span>
+          {% else %}
+            <span class="badge badge-user">user</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p style="color:var(--text-muted);font-size:0.9rem;">還沒有任何使用者。</p>
+  {% endif %}
+</div>
+{% endblock %}

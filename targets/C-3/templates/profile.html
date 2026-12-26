@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Profile — MiniForum{% endblock %}
+{% block content %}
+<h1>Profile</h1>
+<p><strong>Username:</strong> {{ user.username }}</p>
+<p><strong>Role:</strong> {{ user.role }}</p>
+
+<h2>Import avatar from URL</h2>
+<p style="font-size:0.85rem; color:#666;">
+  Fetches the URL server-side and shows a preview.
+  Only public http/https URLs are supported — redirects are not followed.
+</p>
+<form method="post" action="{{ url_for('profile') }}" style="max-width:520px;">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="form-group">
+    <label for="url">URL</label>
+    <input type="text" id="url" name="url" placeholder="https://example.com/avatar.png">
+  </div>
+  <button type="submit" class="btn">Fetch preview</button>
+</form>
+
+{% if error %}
+  <p class="error-msg" style="margin-top:0.75rem;">{{ error }}</p>
+{% endif %}
+
+{% if preview is not none %}
+  <h3 style="font-size:1rem; margin-top:1.25rem;">Preview</h3>
+  <div class="preview-box">{{ preview }}</div>
+{% endif %}
+{% endblock %}

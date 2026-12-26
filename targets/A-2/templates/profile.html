@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Profile — MiniForum{% endblock %}
+{% block content %}
+<h1>Profile</h1>
+<div class="card" style="max-width:560px">
+  <h2 style="margin-bottom:14px">Import Avatar from URL</h2>
+  <form method="post">
+    <label>URL</label>
+    <input type="text" name="url" placeholder="https://example.com/avatar.png">
+    <button type="submit">Fetch</button>
+  </form>
+  {% if error %}
+    <p class="error" style="margin-top:12px">Error: {{ error }}</p>
+  {% endif %}
+  {% if preview is not none %}
+    <h2 style="margin-top:20px;margin-bottom:8px">Preview</h2>
+    <div class="preview-box">{{ preview }}</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Register — MiniForum{% endblock %}
+{% block content %}
+<h1>Create account</h1>
+<form method="post" style="max-width:360px">
+  <label for="username">Username</label>
+  <input id="username" name="username" type="text" required autocomplete="username" maxlength="64">
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" required autocomplete="new-password" maxlength="256">
+  <div style="margin-top:16px">
+    <button type="submit">Create account</button>
+  </div>
+</form>
+<p style="margin-top:16px;font-size:13px">
+  Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+</p>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}個人頁面 — MiniForum{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>個人頁面</h1>
+  <p class="subtitle">嗨，{{ session.username }}！這是你的個人頁面。</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-bottom: 1rem;">從 URL 匯入頭像</h2>
+  <p class="text-sm text-muted" style="margin-bottom: 1rem;">輸入一個圖片或網頁的網址，系統會幫你抓取內容預覽。</p>
+
+  <form method="post" action="/profile">
+    <div class="form-group">
+      <label for="url">網址</label>
+      <input type="url" id="url" name="url" placeholder="https://example.com/avatar.png" required />
+    </div>
+    <button type="submit" class="btn btn-primary">匯入預覽</button>
+  </form>
+</div>
+
+{% if error %}
+  <div class="alert alert-error" style="margin-top: 1rem;">{{ error }}</div>
+{% endif %}
+
+{% if preview is not none %}
+  <div class="card" style="margin-top: 1rem;">
+    <h3 style="margin-bottom: 0.75rem;">預覽結果</h3>
+    <div class="preview-box">{{ preview }}</div>
+  </div>
+{% endif %}
+
+{% endblock %}

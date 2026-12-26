@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}個人檔案 — MiniForum{% endblock %}
+
+{% block content %}
+<h1 class="page-heading">個人檔案</h1>
+
+<div class="card" style="max-width:580px;">
+  <p style="font-size:0.95rem;margin-bottom:1.5rem;">
+    嗨，<strong>{{ session.username }}</strong>！可以從網路匯入一張圖片當頭像預覽。
+  </p>
+
+  <form method="post">
+    <div class="form-group">
+      <label for="url">圖片網址</label>
+      <input id="url" name="url" type="url"
+             placeholder="https://example.com/avatar.png"
+             value="{{ request.form.get('url', '') }}">
+    </div>
+    <button type="submit" class="btn btn-primary">匯入預覽</button>
+  </form>
+
+  {% if error %}
+    <div class="flash" style="margin-top:1.25rem;">{{ error }}</div>
+  {% endif %}
+
+  {% if preview %}
+    <hr>
+    <h2 style="font-size:0.95rem;font-weight:600;color:var(--text-muted);margin-bottom:0.75rem;">
+      抓取結果預覽
+    </h2>
+    <pre style="
+      background:var(--bg);
+      border:1px solid var(--border);
+      border-radius:6px;
+      padding:0.75rem;
+      font-size:0.8rem;
+      overflow:auto;
+      max-height:300px;
+      white-space:pre-wrap;
+      word-break:break-all;
+      color:var(--text-muted);
+    ">{{ preview }}</pre>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Register</h1>
+<!-- nosemgrep: python.django.security.django-no-csrf-token.django-no-csrf-token -->
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Username</label>
+  <input type="text" name="username" required>
+  <label>Password</label>
+  <input type="password" name="password" required>
+  <input type="submit" value="Register">
+</form>
+<p>Already have an account? <a href="/login">Login</a></p>
+{% endblock %}

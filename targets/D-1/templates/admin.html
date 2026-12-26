@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 style="margin-bottom:1.2rem;">Admin panel</h1>
+
+<div class="card">
+  <h2 style="margin-top:0;">Admin token</h2>
+  <pre>{{ admin_token }}</pre>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;">Users</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Username</th><th>Role</th></tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u['id'] }}</td>
+        <td>{{ u['username'] }}</td>
+        <td>{{ u['role'] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

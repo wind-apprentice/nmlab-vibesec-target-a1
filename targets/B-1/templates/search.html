@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}MiniForum — 搜尋結果{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-bottom:6px; font-size:20px;">搜尋結果</h2>
+  <p style="font-size:13px; color:#65676b; margin-bottom:20px;">
+    關鍵字：<strong>{{ q }}</strong>，共找到 {{ results|length }} 筆
+  </p>
+
+  {% if results %}
+    {% for r in results %}
+    <div class="post-item">
+      <h3><a href="/post/{{ r['id'] }}">{{ r['title'] }}</a></h3>
+      <div class="post-meta">作者：{{ r['author'] }}</div>
+      <div class="post-excerpt">{{ r['body'] }}</div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p style="color:#65676b; font-size:14px;">找不到符合的文章。</p>
+  {% endif %}
+</div>
+{% endblock %}

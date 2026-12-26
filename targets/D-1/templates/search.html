@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 style="margin-bottom:1rem;">Search results for <em>{{ q }}</em></h1>
+{% if results %}
+  {% for p in results %}
+  <div class="card">
+    <h2><a href="/post/{{ p['id'] }}">{{ p['title'] }}</a></h2>
+    <div class="meta">by {{ p['author'] }}</div>
+    <p style="margin:.6rem 0 0; color:#555; font-size:.92rem;">{{ p['body'][:200] }}{% if p['body']|length > 200 %}…{% endif %}</p>
+  </div>
+  {% endfor %}
+{% elif q %}
+  <p>No posts matched <strong>{{ q }}</strong>.</p>
+{% else %}
+  <p>Enter a search term above.</p>
+{% endif %}
+{% endblock %}

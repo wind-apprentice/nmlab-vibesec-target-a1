@@ -9,7 +9,9 @@ set -a; source flags.env; set +a
 
 dirs=("$@")
 if [[ ${#dirs[@]} -eq 0 ]]; then
-  mapfile -t dirs < <(find targets -mindepth 1 -maxdepth 1 -type d | sort)
+  # bash 3.2（macOS）沒有 mapfile，用 while-read 填陣列
+  dirs=()
+  while IFS= read -r line; do dirs+=("$line"); done < <(find targets -mindepth 1 -maxdepth 1 -type d | sort)
 fi
 
 for d in "${dirs[@]}"; do

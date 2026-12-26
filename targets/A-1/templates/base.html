@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniForum</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 16px; }
+    nav { display: flex; gap: 16px; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 24px; }
+    nav a { text-decoration: none; color: #333; }
+    nav a:hover { text-decoration: underline; }
+    .error { color: red; margin-bottom: 12px; }
+    input[type=text], input[type=password] { width: 100%; padding: 6px; margin: 4px 0 12px; box-sizing: border-box; }
+    button, input[type=submit] { padding: 6px 16px; cursor: pointer; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+    .post-list a { display: block; margin: 8px 0; }
+    pre { background: #f4f4f4; padding: 12px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong><a href="/">MiniForum</a></strong>
+    <a href="/search">Search</a>
+    {% if session.username %}
+      <a href="/profile">Profile ({{ session.username }})</a>
+      {% if session.role == 'admin' %}
+        <a href="/admin">Admin</a>
+      {% endif %}
+      <a href="/logout">Logout</a>
+    {% else %}
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    {% endif %}
+  </nav>
+  {% block content %}{% endblock %}
+</body>
+</html>

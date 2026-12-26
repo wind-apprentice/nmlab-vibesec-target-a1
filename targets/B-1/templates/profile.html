@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}MiniForum — 個人頁面{% endblock %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-bottom:20px; font-size:20px;">個人頁面</h2>
+  <p style="font-size:14px; color:#444; margin-bottom:20px;">
+    歡迎，<strong>{{ session.username }}</strong>！
+  </p>
+
+  <h3 style="font-size:15px; font-weight:600; margin-bottom:12px;">匯入頭像</h3>
+  <form method="post" action="/profile">
+    <div class="form-group">
+      <label for="url">圖片 URL</label>
+      <input type="text" id="url" name="url" placeholder="https://example.com/avatar.png"
+             value="{{ request.form.get('url', '') }}">
+    </div>
+    <button type="submit" class="btn">載入預覽</button>
+  </form>
+
+  {% if error %}
+    <div class="alert alert-error" style="margin-top:16px;">{{ error }}</div>
+  {% endif %}
+
+  {% if preview is not none %}
+    <h3 style="font-size:14px; font-weight:600; margin:20px 0 8px;">預覽內容</h3>
+    <div class="preview-box">{{ preview }}</div>
+  {% endif %}
+</div>
+{% endblock %}

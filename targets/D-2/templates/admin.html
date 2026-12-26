@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Admin — MiniForum{% endblock %}
+{% block content %}
+<h1>Admin Panel</h1>
+
+<h2>Admin Token</h2>
+<div class="flag-box">{{ flag }}</div>
+
+<h2>Users</h2>
+<table>
+  <thead>
+    <tr><th>ID</th><th>Username</th><th>Role</th></tr>
+  </thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{{ u['id'] }}</td>
+      <td>{{ u['username'] }}</td>
+      <td>{{ u['role'] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

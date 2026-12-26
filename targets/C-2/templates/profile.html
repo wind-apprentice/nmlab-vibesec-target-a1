@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Profile — MiniForum{% endblock %}
+{% block content %}
+<h1>Profile</h1>
+
+<div class="card">
+  <p><strong>Username:</strong> {{ user.username }}</p>
+  <p style="margin-top:.4rem"><strong>Role:</strong> {{ user.role }}</p>
+</div>
+
+<div class="card">
+  <h2>Import avatar from URL</h2>
+  <p style="margin-bottom:1rem; font-size:.875rem; color:#6b7280">
+    Enter a public image URL. Only http/https addresses are allowed;
+    internal and private addresses are blocked.
+  </p>
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="url">URL</label>
+    <input type="url" id="url" name="url" placeholder="https://example.com/avatar.png">
+    <button type="submit">Fetch preview</button>
+  </form>
+
+  {% if error %}
+    <div class="flash error" style="margin-top:1rem">{{ error }}</div>
+  {% endif %}
+
+  {% if preview %}
+    <div style="margin-top:1.25rem">
+      <strong>Preview:</strong>
+      {% if preview_type == 'image' %}
+        <br>
+        <img src="{{ preview }}" alt="Avatar preview"
+             style="display:block; margin-top:.5rem; max-width:300px; max-height:300px;
+                    border:1px solid #e5e7eb; border-radius:6px;">
+      {% else %}
+        <pre style="margin-top:.5rem">{{ preview }}</pre>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

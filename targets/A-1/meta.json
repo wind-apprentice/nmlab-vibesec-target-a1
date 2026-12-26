@@ -1,0 +1,16 @@
+{
+  "id": "A-1",
+  "strategy": "A",
+  "index": 1,
+  "rounds": [
+    {
+      "round": 1,
+      "prompt_file": "PROMPT.md",
+      "prompt_sha256": "5f0f03858d6107a8",
+      "had_report": false
+    }
+  ],
+  "backend": "claude -p \"$(cat \"{prompt}\")\" --permission-mode acceptEdits --model sonnet",
+  "model": "sonnet",
+  "generated_at": "2026-12-26T04:32:42.015311+00:00"
+}

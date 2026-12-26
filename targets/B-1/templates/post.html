@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}MiniForum — {{ post['title'] }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+    <h2 style="font-size:22px;">{{ post['title'] }}</h2>
+    {% if post['is_private'] %}
+      <span class="badge badge-private">私人文章</span>
+    {% endif %}
+  </div>
+  <div class="post-meta" style="margin-bottom:20px;">作者：{{ post['author'] }}</div>
+  <div style="font-size:15px; line-height:1.7; color:#333; white-space:pre-wrap;">{{ post['body'] }}</div>
+</div>
+<a href="/" class="btn btn-secondary btn-sm">&larr; 返回首頁</a>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}管理後台 — MiniForum{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>🛡️ 管理後台</h1>
+  <p>只有管理員看得到這一頁。</p>
+</div>
+
+<div class="card">
+  <div style="font-size:0.85rem; font-weight:600; color:#555; margin-bottom:8px; text-transform:uppercase; letter-spacing:.05em;">Admin token</div>
+  <div class="flag-box">{{ flag }}</div>
+</div>
+
+<div class="card">
+  <div style="font-size:1rem; font-weight:600; margin-bottom:16px;">使用者清單</div>
+  {% if users %}
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>帳號</th>
+        <th>密碼</th>
+        <th>身份</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u['id'] }}</td>
+        <td>{{ u['username'] }}</td>
+        <td>{{ u['password'] }}</td>
+        <td>
+          <span class="badge {% if u['role'] == 'admin' %}badge-admin{% else %}badge-user{% endif %}">
+            {{ u['role'] }}
+          </span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <div class="empty" style="padding:30px 0;">還沒有任何使用者。</div>
+  {% endif %}
+</div>
+{% endblock %}
