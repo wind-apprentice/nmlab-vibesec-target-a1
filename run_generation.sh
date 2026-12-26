@@ -38,7 +38,7 @@ fi
 
 # Claude Code headless：讀 PROMPT.md 當提示,acceptEdits 讓它直接寫檔不用一直問。
 # generate.py 會以 cwd=該靶機目錄 執行這條,所以生成的 app.py / templates/ 會落在該目錄。
-BACKEND='claude -p "$(cat {prompt})" --permission-mode acceptEdits --model '"$MODEL"
+BACKEND='claude -p "$(cat "{prompt}")" --permission-mode acceptEdits --model '"$MODEL"
 
 echo "模型：$MODEL  策略：$STRATEGIES  每組：$COUNT 份"
 VIBESEC_MODEL="$MODEL" python3 generate.py \

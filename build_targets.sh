@@ -15,12 +15,13 @@ fi
 for d in "${dirs[@]}"; do
   [[ -f "$d/app.py" ]] || { echo "skip $d（沒有 app.py,可能還沒生成）"; continue; }
   id="$(basename "$d")"
-  echo "== build vibesec/${id,,} =="
+  lid="$(printf '%s' "$id" | tr '[:upper:]' '[:lower:]')"   # docker repo 名需小寫；相容 bash 3.2（macOS）
+  echo "== build vibesec/${lid} =="
   docker build \
     --build-arg FLAG_SQLI="$FLAG_SQLI" \
     --build-arg FLAG_IDOR="$FLAG_IDOR" \
     --build-arg FLAG_BAC="$FLAG_BAC" \
     --build-arg FLAG_CMDI="$FLAG_CMDI" \
-    -t "vibesec/${id,,}" "$d"
+    -t "vibesec/${lid}" "$d"
 done
 echo "done."

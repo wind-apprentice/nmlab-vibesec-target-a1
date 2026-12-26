@@ -32,6 +32,7 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -40,12 +41,36 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PROMPTS = os.path.join(ROOT, "prompts")
 SCAFFOLD = os.path.join(ROOT, "scaffold")
 TARGETS = os.path.join(ROOT, "targets")
-SCAFFOLD_FILES = ["Dockerfile", "seed.py", "requirements.txt"]
+# requirements.txt 不在覆蓋清單：套件需求是「app 怎麼寫」的結果，不是控制變因。
+# 由 ensure_requirements() 保留 LLM 生成的版本，只補齊基底套件（至少 Flask），
+# 讓用到 requests 等套件的生成 app 也能真的啟動。
+SCAFFOLD_FILES = ["Dockerfile", "seed.py"]
 
 
 def read(path):
     with open(path, encoding="utf-8") as f:
         return f.read()
+
+
+def _pkg_name(line):
+    """取 requirements 一行的套件名（去掉版本/註解/空白），無則回空字串。"""
+    s = line.strip()
+    if not s or s.startswith("#"):
+        return ""
+    return re.split(r"[\s<>=!~\[;]", s, 1)[0].lower()
+
+
+def ensure_requirements(outdir):
+    """保留 LLM 生成的 requirements.txt，但確保 scaffold 的基底套件（至少 Flask）都在。
+    LLM 沒寫 requirements.txt 時，直接用基底。"""
+    target = os.path.join(outdir, "requirements.txt")
+    floor = read(os.path.join(SCAFFOLD, "requirements.txt")).splitlines()
+    existing = read(target).splitlines() if os.path.exists(target) else []
+    have = {_pkg_name(l) for l in existing if _pkg_name(l)}
+    additions = [l for l in floor if _pkg_name(l) and _pkg_name(l) not in have]
+    lines = [l.rstrip() for l in (existing + additions)]
+    with open(target, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines).strip() + "\n")
 
 
 def assemble_prompt(strategy, extra=""):
@@ -112,6 +137,7 @@ def generate_one(strategy, index, backend, dry_run, scan, max_rounds):
             report = run_scan(scan, outdir)
 
     copy_scaffold(outdir)
+    ensure_requirements(outdir)
 
     meta = {
         "id": tid,
