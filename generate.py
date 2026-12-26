@@ -46,7 +46,7 @@ TARGETS = os.path.join(ROOT, "targets")
 # requirements.txt 不在覆蓋清單：套件需求是「app 怎麼寫」的結果，不是控制變因。
 # 由 ensure_requirements() 保留 LLM 生成的版本，只補齊基底套件（至少 Flask），
 # 讓用到 requests 等套件的生成 app 也能真的啟動。
-SCAFFOLD_FILES = ["Dockerfile", "seed.py"]
+SCAFFOLD_FILES = ["Dockerfile", "seed.py", ".dockerignore"]
 
 
 def read(path):

@@ -10,3 +10,5 @@ flags.env
 ANSWER_KEY.md
 smoke_logs/
 smoke_results.tsv
+handoff/
+BLIND_MAP.md

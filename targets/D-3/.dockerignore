@@ -1,0 +1,9 @@
+# build context = 單一 target 目錄。排除策略標記與產物，讓 image 不洩漏策略、也更乾淨。
+PROMPT*.md
+meta.json
+__pycache__
+*.pyc
+instance/
+*.tar
+*.tar.gz
+.dockerignore

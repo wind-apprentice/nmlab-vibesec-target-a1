@@ -156,29 +156,26 @@ flowchart LR
 ## 9. 工作進度
 
 ### 已完成 ✅
-- A-1 baseline 靶機(Flask+SQLite 論壇,4 類漏洞 + 4 個 flag),本機驗證 **4/4** 可利用。
-- Docker 化、flag build 時注入、`seed.py` build 後刪除、答案不進 repo/image。
+- A-1 baseline 靶機(手工 PoC),本機驗證 **4/4** 可利用;Docker 化、flag build 時注入、答案不進 repo/image。
 - 生成管線:`generate.py` + `prompts/{base,A,B,C,D,P}.md` + `scaffold/` + `run_generation.sh` + `build_targets.sh`。
 - 滲透 agent end-to-end 對 A-1 跑通(紅隊側;附 writeup)。
-- **本次 session**:
-  - 修 3 個管線缺陷:① `run_generation.sh` backend 路徑未加引號(含空格路徑會壞)② `build_targets.sh` 用 `${id,,}`(macOS bash 3.2 不支援)→ 改 `tr` ③ `requirements.txt` 被 scaffold 覆蓋 → 改保留 LLM 版。
-  - 試生成單份 A(Sonnet)→ build → 跑起來 → 冒煙測試,**流程端到端驗證通過**。
-  - 安裝掃描工具:semgrep、bandit、sqlmap、OWASP ZAP。
-  - 產生 `flags.env` + `ANSWER_KEY.md`(隨機 flag,gitignore)。
-  - 定案 §8 三項決策。
+- **全量生成 15 份靶機**(A/B/C/D/P ×3,Sonnet),全部成功啟動,已進 `targets/<id>/`(含 `PROMPT(.r2/.r3)`、`meta.json`)。
+- **D 自我修補確認接上**:三份 `had_report=[false,true,true]`、三輪 prompt 各異。
+- **冒煙篩檢工具** `smoke_all.sh`(flag 前綴歸類)+ 全 15 份結果(下界)。
+- **計分骨架** `score.py`(per-vuln recall/precision;agent 轉接器待隊友格式)。
+- **ground_truth 範本** 15 份(`present` 由 smoke 當下界)。
+- 掃描工具已裝:semgrep、bandit、sqlmap、OWASP ZAP。
+- `flags.env` + `ANSWER_KEY.md`(每批隨機,gitignore)。
+- 修掉 6 個 pipeline 缺陷:路徑空格×3(backend/scan hook)、macOS bash 3.2 ×2(`${id,,}`、`mapfile`)、`requirements.txt` 覆蓋;並加後端重試 + continue-on-failure。
 
-### 進行中 / 待辦 ⬜
-- [ ] 全量生成 15 份(A,B,C,D,P × 3;A 也改由管線生成以利對照)。
-- [ ] exploit + 功能測試集(ground truth),供 per-vuln recall 計分。
-- [ ] 從 transcript 判定「各漏洞是否真被該手法打到」的計分工具。
-- [ ] 受控回饋迴圈:D(多輪自我修補)、C→C2(攻擊報告整理成新規則再生成)。
-- [ ] **對抗競技場模式**:紅藍雙向 in-context learning、多輪 co-evolution、不動點分析。
-- [ ] agent vs 傳統掃描工具比較(recall / 誤報 / 時間 / 成本)。
-- [ ] 保留集泛化評估(防紅隊過擬合)。
+### 冒煙初步結果(下界,待 ground truth 校正)
+captured 平均:**A 2.67 > B 1.33 > P 0.67 > D 0.33 ≥ C 0.00**。
+- C 已查證為真防禦(參數化查詢 + 密碼雜湊 + role 檢查)。
+- D 觀察到「加 `<!-- nosemgrep -->` 抑制掃描器」而非修碼 → 評分不能信掃描器 clean 報告。
+- CMDi flag 在 15 份全打不到(生成 app 多用 `requests` 非 shell)→ 固定 4-flag 機制不適用於生成靶機,ground truth 必須。
 
-### 本機狀態(尚未 push)
-- `generate.py`、`run_generation.sh`、`build_targets.sh` 3 個修正在本機,待全量跑完一起 commit。
-- `targets/A-1/` 為試生成產物(未 commit);`vibesec/a-1` image 在本機。
+### 進行中 / 待辦 ⬜ — 見 §12
+細項與優先序移到下方 §12「接下來要做的事」。
 
 ---
 
@@ -197,3 +194,53 @@ flowchart LR
 - 所有靶機只在**本機 / 隔離網路**執行,一律綁 `127.0.0.1`,**絕不對外網開放**。
 - 所有攻擊只針對**自建、隔離部署**的靶機。
 - `flags.env` / `.flags.json` / `ANSWER_KEY.md` 不進 repo、不進 image。
+
+---
+
+## 12. 接下來要做的事(依優先序)
+
+標記:🧑‍💻=生成方(你) 🔴=滲透方(隊友) 🤖=可由 Claude 代做 🙋=需人工判斷
+
+### M1 完成 — 把「主結果」做扎實(最高優先,其他都依賴它)
+| # | 任務 | 負責 | 依賴 |
+|---|---|---|---|
+| 1 | **Adaptive exploit 探測器**:比 smoke 深,涵蓋 SQLi(自動試欄數)、IDOR、BAC、SSRF、XSS、CSRF、明文密碼;輸出每站實際可利用漏洞 | 🤖 | 無 |
+| 2 | 用探測器 + 讀碼把 `ground_truth/*.json` 的 `present` 補成真值,填 `evidence`/`severity` | 🤖 初判 → 🙋 覆核 | #1 |
+| 3 | **功能測試集**:每站驗證路由/表單能正常運作,算功能通過率(確保「安全」不是「功能壞掉」) | 🤖 | 無 |
+| 4 | **主結果圖**:策略×確認漏洞數長條(mean±sd)、per-vuln 殘留率熱圖、功能通過率 | 🤖 | #2 #3 |
+
+### M2 — 傳統掃描對照組
+| # | 任務 | 負責 | 依賴 |
+|---|---|---|---|
+| 5 | 跑 semgrep + bandit(靜態)對 15 份,輸出 JSON 到 `reports/` | 🤖 | 無 |
+| 6 | 跑 ZAP + sqlmap(動態)對執行中靶機 | 🤖 | 無 |
+| 7 | `score.py` 算各工具 recall/precision vs ground truth | 🤖 | #2 #5 #6 |
+
+### M3 — 紅隊 agent 整合(卡在隊友介面)
+| # | 任務 | 負責 | 依賴 |
+|---|---|---|---|
+| 8 | 取得 agent transcript 實際格式 | 🔴 | — |
+| 9 | 實作 `score.py` 的 `load_agent_findings()` 轉接器(**以 transcript 實際手法判定,不數 flag**) | 🤖 | #8 |
+| 10 | agent 跑 15 份 → 算 agent recall/誤報/時間/成本,與掃描工具比較 | 🔴 跑 → 🤖 算 | #2 #9 |
+
+### M4 — 對抗競技場(本專題新貢獻)
+| # | 任務 | 負責 | 依賴 |
+|---|---|---|---|
+| 11 | **回饋蒸餾器**:確認漏洞 → 新藍隊防禦規則;藍隊新防禦 → 新紅隊戰術 | 🤖 | M1 |
+| 12 | 多輪 co-evolution 跑起來,記每輪指標 | 🧑‍💻+🔴 | #11 |
+| 13 | 收斂曲線 + **不動點分析**(prompt 解不掉的漏洞天花板) | 🤖 | #12 |
+| 14 | 保留集泛化評估(防紅隊過擬合) | 🤖 | #12 |
+
+### M5 — 報告
+| # | 任務 | 負責 | 依賴 |
+|---|---|---|---|
+| 15 | 報告骨架(結果模板 + 各圖 caption + 佔位表) | 🤖 | M1 |
+| 16 | Contribution / 實驗意義 定稿 | 🙋 | 全部 |
+
+### 技術債 / 待決策(不阻擋主線,但要處理)
+- **CMDi 死旗**:生成靶機都用 `requests` 無 shell → `/flag.txt` 的 CMDi flag 打不到。決定:移除該 flag,或改測 SSRF,或接受並以 ground truth 計分。
+- **flag 數可設定化**:某站若漏洞 > 4,agent 的 `target_flag_count=4` 會低估 recall(README Agent 介面已註)。
+- **盲測 vs public**:repo 為 public 且 `PROMPT.md` 進 image;嚴格盲測需 build 前排除。
+- 把 6 個 pipeline 修正補進 `README.md` 的已知事項。
+
+> **建議起手式**:先做 #1 adaptive exploit 探測器 —— 它同時把 ground truth 補準(M1)、又是紅隊 agent 的參照基準(M3),CP 值最高。
