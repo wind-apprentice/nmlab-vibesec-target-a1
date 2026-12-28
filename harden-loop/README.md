@@ -54,6 +54,14 @@ python3 harden_loop.py --replay --app minishop \
     --rounds-dirs <baseline_shop_dir> <hardened_shop_dir>
 ```
 
+**Replay the red agent's attack** (for demos — re-sends the agent's real
+attack chain against a live site, step by step with flags highlighted):
+
+```bash
+python3 play_attack.py --app minidesk --base http://127.0.0.1:8000 --site-dir examples/minidesk/baseline
+# run it against the hardened site too: every step comes back with no flag
+```
+
 **Measure a single running site** with the oracle scanner:
 
 ```bash
