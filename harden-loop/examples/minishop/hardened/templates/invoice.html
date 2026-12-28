@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Invoice{% endblock %}
+{% block content %}
+<h1>Invoice</h1>
+{% if error %}<p class="error">Could not load "{{ file }}": {{ error }}</p>{% endif %}
+{% endblock %}

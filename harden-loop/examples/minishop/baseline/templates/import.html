@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Import{% endblock %}
+{% block content %}
+<h1>Import product image/data from URL</h1>
+<form method="post" action="/import">
+  <label>URL</label>
+  <input type="url" name="url" value="{{ url }}" placeholder="https://example.com/product.json">
+  <button type="submit">Import</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if result %}<h2>Preview</h2><pre>{{ result }}</pre>{% endif %}
+{% endblock %}

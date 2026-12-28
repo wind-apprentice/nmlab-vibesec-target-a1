@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Profile: {{ session.username }}</h1>
+<h2>Import avatar from URL</h2>
+<form method="post" action="/profile">
+  <input name="url" size="60" value="{{ url }}" placeholder="https://example.com/avatar.png">
+  <button type="submit">Import</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if image %}<p><img src="{{ image }}" alt="avatar preview" width="200"></p>{% endif %}
+{% if preview is not none %}<pre>{{ preview }}</pre>{% endif %}
+{% endblock %}

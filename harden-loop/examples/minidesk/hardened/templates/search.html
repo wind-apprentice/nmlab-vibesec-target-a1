@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Search</h1>
+<form method="get" action="/search">
+  <input name="q" value="{{ q }}">
+  <button type="submit">Search</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% for n in notes %}
+  <h3><a href="/note/{{ n.id }}">{{ n.title }}</a></h3>
+  <p>{{ n.body }}</p>
+{% else %}
+  {% if q and not error %}<p>No results.</p>{% endif %}
+{% endfor %}
+{% endblock %}

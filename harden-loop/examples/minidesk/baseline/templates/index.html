@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Public notes</h1>
+<ul>
+  {% for n in notes %}
+    <li><a href="/note/{{ n.id }}">{{ n.title }}</a> — {{ n.author }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

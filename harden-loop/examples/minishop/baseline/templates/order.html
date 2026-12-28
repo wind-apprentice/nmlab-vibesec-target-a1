@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order['id'] }}{% endblock %}
+{% block content %}
+<h1>Order #{{ order['id'] }}</h1>
+<table>
+  <tr><th>Buyer</th><td>{{ order['buyer'] }}</td></tr>
+  <tr><th>Item</th><td>{{ order['item'] }}</td></tr>
+  <tr><th>Total</th><td>{{ order['total'] }}</td></tr>
+  <tr><th>Private</th><td>{{ order['is_private'] }}</td></tr>
+</table>
+{% endblock %}

@@ -1,0 +1,3 @@
+round,dir,reachable,open_classes
+1,/home/claude/harden/site,7,sqli;idor;bac;lfi;cmdi;ssrf;open_redirect
+2,/home/claude/harden/site_r2,0,

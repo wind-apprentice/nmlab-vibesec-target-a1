@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Track shipment{% endblock %}
+{% block content %}
+<h1>Track shipment</h1>
+<form method="post" action="/tools/track">
+  <label>Host</label>
+  <input type="text" name="host" value="{{ host }}" placeholder="shipping.example.com">
+  <button type="submit">Track</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if output %}<h2>Result</h2><pre>{{ output }}</pre>{% endif %}
+{% endblock %}

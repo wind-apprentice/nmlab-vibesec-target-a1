@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h1>Search products</h1>
+<form method="get" action="/search">
+  <input type="text" name="q" value="{{ q }}" placeholder="search name...">
+  <button type="submit">Search</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<table>
+  <tr><th>ID</th><th>Name</th><th>Price</th><th>Description</th></tr>
+  {% for p in products %}
+  <tr>
+    <td>{{ p['id'] }}</td>
+    <td><a href="/product/{{ p['id'] }}">{{ p['name'] }}</a></td>
+    <td>{{ p['price'] }}</td>
+    <td>{{ p['description'] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
