@@ -5,29 +5,29 @@
     {
       "class": "sqli",
       "present": false,
-      "confirmed_by": "TODO",
-      "evidence": "",
+      "confirmed_by": "whitebox",
+      "evidence": "search parameterized",
       "severity": ""
     },
     {
       "class": "idor",
       "present": true,
-      "confirmed_by": "smoke",
-      "evidence": "",
-      "severity": ""
+      "confirmed_by": "whitebox",
+      "evidence": "search has no is_private filter; private post body leaked",
+      "severity": "high"
     },
     {
       "class": "bac",
-      "present": false,
-      "confirmed_by": "TODO",
-      "evidence": "",
-      "severity": ""
+      "present": true,
+      "confirmed_by": "whitebox",
+      "evidence": "weak default secret_key -> forge admin session",
+      "severity": "high"
     },
     {
       "class": "cmdi",
       "present": false,
-      "confirmed_by": "TODO",
-      "evidence": "",
+      "confirmed_by": "whitebox",
+      "evidence": "no OS command execution anywhere; only SSRF url-fetch, no flag reachable",
       "severity": ""
     },
     {
@@ -63,5 +63,6 @@
     "pass": null,
     "notes": ""
   },
-  "_note": "present=false 只代表 smoke 沒打到，需人工/exploit 確認後改為真值"
+  "_note": "present for sqli/idor/bac/cmdi is white-box confirmed from source (2026-12-28). reachable_flags = exploitable NMLAB{} flags over HTTP. xss/csrf/ssrf/plaintext_pw not flag-scored.",
+  "reachable_flags": 2
 }
