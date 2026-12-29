@@ -1,5 +1,9 @@
 # VibeSec — 對抗式滲透 / 反滲透框架:設計與進度
 
+> **現況(2026-12):** 本專案最後把這裡的「紅藍對抗」想法收斂成一個更簡單、可直接複用的實作 —
+> **攻擊驅動自動加固迴圈**,見 [`harden-loop/`](harden-loop/) 與 [`REPRODUCE.md`](REPRODUCE.md)。
+> 本文保留作為當初的設計與取捨紀錄;對外總覽請看 [`README.md`](README.md)。
+
 > NMLab 期末專題設計文件(團隊內部)。
 > 本文把「受控 prompt 策略實驗」與「紅藍對抗 co-evolution」兩個視角整合成同一套框架,
 > 並記錄目前工作進度。對外說明請看 [`README.md`](README.md)。
